@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiceDesk - Peminjaman Board Game</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div>
+        <h1>DiceDesk</h1>
+        <p class="subtitle">Pencatatan peminjaman board game komunitas</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Form Ringkas di Atas -->
+    <section class="card" aria-labelledby="formTitle">
+      <div class="card-header">
+        <h2 id="formTitle">Catat peminjaman</h2>
+        <span class="mode-meta" id="formModeBadge">Baru</span>
+      </div>
+
+      <form id="loanForm" novalidate>
+        <input type="hidden" id="loanId" name="loanId" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="gameName">Nama board game</label>
+            <input
+              type="text"
+              id="gameName"
+              name="gameName"
+              placeholder="Contoh: Catan"
+              autocomplete="off"
+              required
+            />
+            <span class="error-msg" id="errorGameName" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Kategori</label>
+            <select id="category" name="category" required>
+              <option value="">Pilih kategori</option>
+              <option value="Strategi">Strategi</option>
+              <option value="Party">Party</option>
+              <option value="Keluarga">Keluarga</option>
+              <option value="Co-op">Co-op</option>
+              <option value="Kartu">Kartu</option>
+            </select>
+            <span class="error-msg" id="errorCategory" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="durationDays">Durasi (hari)</label>
+            <input
+              type="number"
+              id="durationDays"
+              name="durationDays"
+              min="1"
+              max="30"
+              placeholder="7"
+              required
+            />
+            <span class="error-msg" id="errorDurationDays" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="borrowerName">Nama peminjam</label>
+            <input
+              type="text"
+              id="borrowerName"
+              name="borrowerName"
+              placeholder="Contoh: Raka Pratama"
+              autocomplete="off"
+              required
+            />
+            <span class="error-msg" id="errorBorrowerName" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="borrowerEmail">Email peminjam</label>
+            <input
+              type="email"
+              id="borrowerEmail"
+              name="borrowerEmail"
+              placeholder="raka@email.com"
+              autocomplete="off"
+              required
+            />
+            <span class="error-msg" id="errorBorrowerEmail" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="Dipinjam">Dipinjam</option>
+              <option value="Dikembalikan">Dikembalikan</option>
+              <option value="Terlambat">Terlambat</option>
+            </select>
+            <span class="error-msg" id="errorStatus" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary hidden" id="cancelEditBtn">
+            Batal
+          </button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            Simpan catatan
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Daftar Peminjaman Lebar Penuh di Bawah -->
+    <section class="card" aria-labelledby="listTitle">
+      <div class="card-header">
+        <div>
+          <h2 id="listTitle">Daftar peminjaman</h2>
+          <p class="muted-text" id="listSubtitle">0 catatan</p>
+        </div>
+
+        <div class="header-right">
+          <div class="loading-indicator hidden" id="loadingIndicator" aria-live="polite">
+            <span id="loadingText">Memproses...</span>
+          </div>
+          <div class="summary-inline" aria-label="Ringkasan peminjaman">
+            <span>Total: <strong id="statTotal">0</strong></span>
+            <span>Dipinjam: <strong id="statBorrowed">0</strong></span>
+            <span>Dikembalikan: <strong id="statReturned">0</strong></span>
+            <span>Terlambat: <strong id="statOverdue">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" class="sr-only">Cari board game atau peminjam</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari game, peminjam, atau email"
+          />
+        </div>
+
+        <div class="filter-group">
+          <label for="filterCategory" class="sr-only">Filter kategori</label>
+          <select id="filterCategory">
+            <option value="ALL">Semua kategori</option>
+            <option value="Strategi">Strategi</option>
+            <option value="Party">Party</option>
+            <option value="Keluarga">Keluarga</option>
+            <option value="Co-op">Co-op</option>
+            <option value="Kartu">Kartu</option>
+          </select>
+
+          <label for="filterStatus" class="sr-only">Filter status</label>
+          <select id="filterStatus">
+            <option value="ALL">Semua status</option>
+            <option value="Dipinjam">Dipinjam</option>
+            <option value="Dikembalikan">Dikembalikan</option>
+            <option value="Terlambat">Terlambat</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="loan-table">
+          <thead>
+            <tr>
+              <th>Board game</th>
+              <th>Peminjam</th>
+              <th class="col-duration">Durasi</th>
+              <th>Status</th>
+              <th class="col-actions">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="loanTableBody">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <p class="empty-title">Belum ada data peminjaman</p>
+        <p class="empty-desc">Tambahkan data lewat form di atas atau ubah filter pencarian.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

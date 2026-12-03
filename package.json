@@ -1,0 +1,17 @@
+{
+  "name": "dicedesk-boardgame-club",
+  "version": "1.0.0",
+  "description": "Mini Project 1 Back End - Prototype aplikasi peminjaman board game komunitas berbasis HTML & Vanilla JavaScript (ES Modules).",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "vanilla-js",
+    "es-modules",
+    "boardgame",
+    "mini-project"
+  ],
+  "author": "",
+  "license": "ISC"
+}
