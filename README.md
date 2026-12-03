@@ -6,7 +6,7 @@ DiceDesk (BoardGame Club)adalah aplikasi pencatatan dan peminjaman board game ko
 
 ## Struktur Folder
 
-TPM_BE_MiniProject1_[NAMA]_[KELAS]/
+TPM_BE_MiniProject1_Ijul_BE2/
 ├── index.html
 ├── css/
 │   └── style.css
