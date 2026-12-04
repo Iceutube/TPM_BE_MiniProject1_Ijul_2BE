@@ -26,7 +26,6 @@ const createLoanRow = (loan) => {
   const tr = document.createElement('tr');
   tr.dataset.id = id;
 
-  // Kolom 1: Board Game + Kode Tiket + Kategori
   const tdGame = document.createElement('td');
 
   const gameHead = document.createElement('div');
@@ -48,7 +47,6 @@ const createLoanRow = (loan) => {
 
   tdGame.append(gameHead, categoryMeta);
 
-  // Kolom 2: Nama & Email Peminjam
   const tdBorrower = document.createElement('td');
   const borrowerEl = document.createElement('span');
   borrowerEl.className = 'cell-primary';
@@ -60,12 +58,10 @@ const createLoanRow = (loan) => {
 
   tdBorrower.append(borrowerEl, emailEl);
 
-  // Kolom 3: Durasi (rata kanan, tabular mono)
   const tdDuration = document.createElement('td');
   tdDuration.className = 'cell-duration';
   tdDuration.textContent = formatDuration(durationDays);
 
-  // Kolom 4: Status (titik indikator + teks tenang)
   const tdStatus = document.createElement('td');
   const statusEl = document.createElement('span');
   statusEl.className = `status-label ${STATUS_CLASS_MAP[status] || ''}`;
@@ -80,7 +76,6 @@ const createLoanRow = (loan) => {
   statusEl.append(statusDot, statusText);
   tdStatus.appendChild(statusEl);
 
-  // Kolom 5: Tombol Aksi
   const tdActions = document.createElement('td');
   tdActions.className = 'col-actions';
 
