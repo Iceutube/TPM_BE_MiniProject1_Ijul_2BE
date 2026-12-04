@@ -26,10 +26,6 @@ const filterState = {
   category: 'ALL',
   status: 'ALL'
 };
-
-/**
- * Memperbarui tabel dan statistik berdasarkan state & filter saat ini.
- */
 const refreshView = () => {
   const allLoans = getLoans();
   const filteredLoans = filterLoans(filterState);
@@ -37,10 +33,8 @@ const refreshView = () => {
   renderStats(getSummaryStats());
 };
 
-/**
- * Mengambil nilai input form sebagai objek polos.
- * @returns {Object}
- */
+@returns {Object}
+
 const readFormValues = () => ({
   id: document.querySelector('#loanId').value.trim(),
   gameName: document.querySelector('#gameName').value,
@@ -51,10 +45,8 @@ const readFormValues = () => ({
   status: document.querySelector('#status').value
 });
 
-/**
- * Menangani submit form untuk Tambah atau Edit data secara async.
- * @param {SubmitEvent} event
- */
+
+@param {SubmitEvent} event
 const handleFormSubmit = async (event) => {
   event.preventDefault();
 
