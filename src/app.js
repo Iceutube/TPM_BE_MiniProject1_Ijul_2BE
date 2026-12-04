@@ -26,14 +26,13 @@ const filterState = {
   category: 'ALL',
   status: 'ALL'
 };
+
 const refreshView = () => {
   const allLoans = getLoans();
   const filteredLoans = filterLoans(filterState);
   renderLoanTable(filteredLoans, allLoans.length);
   renderStats(getSummaryStats());
 };
-
-@returns {Object}
 
 const readFormValues = () => ({
   id: document.querySelector('#loanId').value.trim(),
@@ -45,7 +44,6 @@ const readFormValues = () => ({
   status: document.querySelector('#status').value
 });
 
-@param {SubmitEvent} event
 const handleFormSubmit = async (event) => {
   event.preventDefault();
 
