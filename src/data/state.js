@@ -35,37 +35,18 @@ const INITIAL_LOANS = [
 
 let loans = [];
 
-/**
- * Menginisialisasi state in-memory dari data awal menggunakan spread operator & map.
- * @param {Array<Object>} seedData
- * @returns {Array<Object>}
- */
 export const initLoans = (seedData = INITIAL_LOANS) => {
   loans = seedData.map((item) => ({ ...item }));
   return getLoans();
 };
 
-/**
- * Mengembalikan salinan daftar peminjaman agar state tidak termutasi langsung dari luar.
- * @returns {Array<Object>}
- */
 export const getLoans = () => loans.map((item) => ({ ...item }));
 
-/**
- * Mencari satu data peminjaman berdasarkan ID menggunakan Array.find.
- * @param {string} id
- * @returns {Object|undefined}
- */
 export const getLoanById = (id) => {
   const found = loans.find((item) => item.id === id);
   return found ? { ...found } : undefined;
 };
 
-/**
- * Menambahkan data peminjaman baru menggunakan Array.push & spread operator.
- * @param {Object} payload
- * @returns {Object}
- */
 export const addLoan = (payload) => {
   const newLoan = {
     id: generateId('BG'),
@@ -77,12 +58,6 @@ export const addLoan = (payload) => {
   return { ...newLoan };
 };
 
-/**
- * Memperbarui data peminjaman berdasarkan ID menggunakan Array.findIndex & spread operator.
- * @param {string} id
- * @param {Object} updates
- * @returns {Object}
- */
 export const updateLoan = (id, updates) => {
   const index = loans.findIndex((item) => item.id === id);
   if (index === -1) {
@@ -97,11 +72,6 @@ export const updateLoan = (id, updates) => {
   return { ...loans[index] };
 };
 
-/**
- * Menghapus data peminjaman berdasarkan ID menggunakan Array.filter.
- * @param {string} id
- * @returns {Object}
- */
 export const deleteLoan = (id) => {
   const target = loans.find((item) => item.id === id);
   if (!target) {
@@ -112,11 +82,6 @@ export const deleteLoan = (id) => {
   return { ...target };
 };
 
-/**
- * Menyaring daftar peminjaman berdasarkan kata kunci, kategori, dan status.
- * @param {{ keyword?: string, category?: string, status?: string }} criteria
- * @returns {Array<Object>}
- */
 export const filterLoans = ({ keyword = '', category = 'ALL', status = 'ALL' } = {}) => {
   const normalizedKeyword = keyword.trim().toLowerCase();
 
@@ -134,10 +99,6 @@ export const filterLoans = ({ keyword = '', category = 'ALL', status = 'ALL' } =
   });
 };
 
-/**
- * Menghitung statistik ringkasan status peminjaman menggunakan Array.forEach.
- * @returns {{ total: number, borrowed: number, returned: number, overdue: number }}
- */
 export const getSummaryStats = () => {
   const summary = {
     total: loans.length,

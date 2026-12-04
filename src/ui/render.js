@@ -15,11 +15,6 @@ const STATUS_CLASS_MAP = {
   Terlambat: 'status-terlambat'
 };
 
-/**
- * Membuat elemen <tr> secara aman menggunakan createElement dan textContent.
- * @param {Object} loan
- * @returns {HTMLTableRowElement}
- */
 const createLoanRow = (loan) => {
   const { id, gameName, category, borrowerName, borrowerEmail, durationDays, status } = loan;
 
@@ -103,11 +98,6 @@ const createLoanRow = (loan) => {
   return tr;
 };
 
-/**
- * Merender daftar peminjaman ke dalam tabel DOM.
- * @param {Array<Object>} loans
- * @param {number} totalCount
- */
 export const renderLoanTable = (loans, totalCount) => {
   const tbody = document.querySelector('#loanTableBody');
   const emptyState = document.querySelector('#emptyState');
@@ -125,10 +115,6 @@ export const renderLoanTable = (loans, totalCount) => {
   subtitle.textContent = `${loans.length} / ${totalCount} catatan`;
 };
 
-/**
- * Memperbarui angka kartu statistik.
- * @param {{ total: number, borrowed: number, returned: number, overdue: number }} stats
- */
 export const renderStats = ({ total, borrowed, returned, overdue }) => {
   document.querySelector('#statTotal').textContent = String(total);
   document.querySelector('#statBorrowed').textContent = String(borrowed);
@@ -136,10 +122,6 @@ export const renderStats = ({ total, borrowed, returned, overdue }) => {
   document.querySelector('#statOverdue').textContent = String(overdue);
 };
 
-/**
- * Menampilkan pesan validasi error pada tiap field form.
- * @param {Record<string, string>} errors
- */
 export const renderFormErrors = (errors) => {
   FIELD_MAP.forEach(({ key, inputId, errorId }) => {
     const inputEl = document.querySelector(inputId);
@@ -151,17 +133,10 @@ export const renderFormErrors = (errors) => {
   });
 };
 
-/**
- * Menghapus semua pesan error pada form.
- */
 export const clearFormErrors = () => {
   renderFormErrors({});
 };
 
-/**
- * Mengisi form dengan data yang akan diedit dan mengubah mode form ke Edit.
- * @param {Object} loan
- */
 export const populateFormForEdit = (loan) => {
   const { id, gameName, category, borrowerName, borrowerEmail, durationDays, status } = loan;
 
@@ -185,9 +160,6 @@ export const populateFormForEdit = (loan) => {
   document.querySelector('#gameName').focus();
 };
 
-/**
- * Mengembalikan form ke mode Tambah baru.
- */
 export const resetFormMode = () => {
   const form = document.querySelector('#loanForm');
   form.reset();
@@ -205,11 +177,6 @@ export const resetFormMode = () => {
   clearFormErrors();
 };
 
-/**
- * Mengatur tampilan loading non-blocking saat operasi async berjalan.
- * @param {boolean} isLoading
- * @param {string} message
- */
 export const setLoadingState = (isLoading, message = 'Memproses') => {
   const indicator = document.querySelector('#loadingIndicator');
   const loadingText = document.querySelector('#loadingText');
@@ -222,11 +189,6 @@ export const setLoadingState = (isLoading, message = 'Memproses') => {
   cancelBtn.disabled = isLoading;
 };
 
-/**
- * Menampilkan notifikasi toast sementara.
- * @param {string} message
- * @param {'success' | 'error' | 'info'} type
- */
 export const showToast = (message, type = 'info') => {
   const container = document.querySelector('#toastContainer');
   const toast = document.createElement('div');

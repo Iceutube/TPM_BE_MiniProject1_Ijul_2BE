@@ -2,22 +2,12 @@ const VALID_CATEGORIES = ['Strategi', 'Party', 'Keluarga', 'Co-op', 'Kartu'];
 const VALID_STATUSES = ['Dipinjam', 'Dikembalikan', 'Terlambat'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/**
- * Membuat ID unik sederhana untuk setiap catatan peminjaman.
- * @param {string} prefix
- * @returns {string}
- */
 export const generateId = (prefix = 'BG') => {
   const randomPart = Math.floor(100 + Math.random() * 900);
   const timePart = String(Date.now()).slice(-3);
   return `${prefix}-${timePart}${randomPart}`;
 };
 
-/**
- * Memvalidasi input form peminjaman board game.
- * @param {Object} rawInput
- * @returns {{ isValid: boolean, errors: Record<string, string>, sanitizedData: Object }}
- */
 export const validateLoanInput = (rawInput) => {
   const {
     gameName = '',
@@ -81,9 +71,4 @@ export const validateLoanInput = (rawInput) => {
   };
 };
 
-/**
- * Memformat durasi hari menjadi teks yang mudah dibaca.
- * @param {number} days
- * @returns {string}
- */
 export const formatDuration = (days) => `${days} hari`;

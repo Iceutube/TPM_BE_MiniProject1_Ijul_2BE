@@ -45,7 +45,6 @@ const readFormValues = () => ({
   status: document.querySelector('#status').value
 });
 
-
 @param {SubmitEvent} event
 const handleFormSubmit = async (event) => {
   event.preventDefault();
@@ -86,10 +85,6 @@ const handleFormSubmit = async (event) => {
   }
 };
 
-/**
- * Menangani klik tombol Edit dan Hapus pada tabel menggunakan event delegation.
- * @param {MouseEvent} event
- */
 const handleTableAction = async (event) => {
   const button = event.target.closest('button[data-action]');
   if (!button) return;
@@ -140,9 +135,6 @@ const handleTableAction = async (event) => {
   }
 };
 
-/**
- * Memuat data awal secara async untuk menyimulasikan fetch dari API/database.
- */
 const bootstrapApp = async () => {
   setLoadingState(true, 'Memuat data peminjaman...');
 
@@ -160,9 +152,6 @@ const bootstrapApp = async () => {
   }
 };
 
-/**
- * Mendaftarkan seluruh event listener aplikasi.
- */
 const bindEvents = () => {
   const form = document.querySelector('#loanForm');
   const cancelEditBtn = document.querySelector('#cancelEditBtn');
